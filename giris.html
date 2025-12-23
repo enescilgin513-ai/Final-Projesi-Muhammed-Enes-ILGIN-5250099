@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - AnketPortal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --miku-blue-primary: #39C5BB;
+            --miku-blue-dark: #0056b3;
+            --miku-bg-light: #e3f2fd;
+            --miku-white: #ffffff;
+            --text-color: #455a64;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--miku-bg-light) 0%, #ffffff 100%);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .giris-karti {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(57, 197, 187, 0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .kart-header {
+            background-color: var(--miku-blue-primary);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .kart-body {
+            padding: 40px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            background-color: #f8f9fa;
+        }
+
+        .form-control:focus {
+            border-color: var(--miku-blue-primary);
+            background-color: white;
+            box-shadow: 0 0 0 0.25rem rgba(57, 197, 187, 0.25);
+        }
+
+        .input-group-text {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            color: var(--miku-blue-primary);
+        }
+        
+        .form-control { 
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .btn-giris {
+            background-color: var(--miku-blue-dark);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 50px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-giris:hover {
+            background-color: var(--miku-blue-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(57, 197, 187, 0.4);
+        }
+
+        .alt-linkler {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .alt-linkler a {
+            color: var(--miku-blue-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Beni Hatırla Checkbox Stili */
+        .beni-hatirla {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--miku-blue-primary);
+            border-color: var(--miku-blue-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="giris-karti">
+        <div class="kart-header">
+            <i class="fas fa-sign-in-alt fa-3x mb-2"></i>
+            <h3>Giriş Yap</h3>
+            <p class="mb-0 text-white-50">Tekrar hoş geldin reis!</p>
+        </div>
+
+        <div class="kart-body">
+            <form id="girisFormu">
+                
+                <div class="mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control" id="girisKadi" placeholder="Kullanıcı Adı" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="girisSifre" placeholder="Şifre" required>
+                    </div>
+                </div>
+
+                <div class="beni-hatirla">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="beniHatirla" checked>
+                        <label class="form-check-label" for="beniHatirla">
+                            Bilgilerimi Hatırla
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-giris">GİRİŞ YAP</button>
+
+                <div class="alt-linkler">
+                    <p>Hesabın yok mu? <a href="kayit.html">Hemen Kayıt Ol</a></p>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+     
+        document.addEventListener("DOMContentLoaded", function() {
+            var kayitliAd = localStorage.getItem("kayitli_kullanici");
+            var kayitliSifre = localStorage.getItem("kayitli_sifre");
+
+            if (kayitliAd && kayitliSifre) {
+                document.getElementById("girisKadi").value = kayitliAd;
+                document.getElementById("girisSifre").value = kayitliSifre;
+                console.log("Bilgiler hafızadan çekildi.");
+            }
+        });
+
+  
+        document.getElementById("girisFormu").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            var girilenAd = document.getElementById("girisKadi").value;
+            var girilenSifre = document.getElementById("girisSifre").value;
+
+            var dogruAd = localStorage.getItem("kayitli_kullanici");
+            var dogruSifre = localStorage.getItem("kayitli_sifre");
+
+          
+            if (girilenAd === dogruAd && girilenSifre === dogruSifre) {
+                
+               
+                sessionStorage.setItem("oturum_acik", "true");
+
+          
+                if(document.getElementById("beniHatirla").checked) {
+                    
+                    localStorage.setItem("kayitli_kullanici", girilenAd);
+                    localStorage.setItem("kayitli_sifre", girilenSifre);
+                }
+
+               
+                alert("Giriş başarılı! Yönlendiriliyorsun...");
+                window.location.href = "anasayfa.html";
+
+            } else {
+                
+                alert("Hacı ya kullanıcı adı yanlış ya da şifre. Bi daha dene.");
+            }
+        });
+    </script>
+
+</body>
+</html>

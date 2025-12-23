@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyun Alışkanlıkları Anketi</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        
+        :root {
+            --miku-blue-primary: #39C5BB; 
+            --miku-blue-dark: #0056b3;    
+            --miku-bg-light: #e3f2fd;     
+            --miku-white: #ffffff;
+            --text-color: #455a64;        
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--miku-bg-light) 0%, #ffffff 100%);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1; 
+        }
+
+        
+        .btn-geri {
+            color: var(--miku-blue-dark);
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 30px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-geri:hover {
+            transform: translateX(-5px);
+            color: var(--miku-blue-primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: var(--miku-bg-light);
+        }
+
+        .anket-karti {
+            background-color: var(--miku-white);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(57, 197, 187, 0.15);
+           
+            border-top: 5px solid var(--miku-blue-primary);
+            padding: 40px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        h2, h4 {
+            color: var(--miku-blue-dark);
+        }
+
+        .section-title {
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--miku-blue-dark);
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 12px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--miku-blue-primary);
+            box-shadow: 0 0 0 0.25rem rgba(57, 197, 187, 0.25);
+        }
+
+        /* Soru Blokları */
+        .soru-blogu {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--miku-blue-primary); /* Mor yapmak istersen: #9c27b0 */
+            transition: transform 0.2s;
+        }
+        
+        .soru-blogu:hover {
+            transform: translateY(-2px);
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-gonder {
+            background-color: var(--miku-blue-primary);
+            color: white;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gonder:hover {
+            background-color: var(--miku-blue-dark);
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+        }
+
+        footer {
+            background-color: var(--miku-blue-dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--miku-blue-primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container main-content">
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <a href="anasayfa.html" class="btn-geri">
+                    <i class="fas fa-arrow-left me-2"></i> Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                
+                <div class="anket-karti">
+                    <div class="text-center mb-5">
+                        <i class="fas fa-gamepad fa-3x mb-3" style="color: var(--miku-blue-primary);"></i>
+                        <h2>Dijital Oyun Alışkanlıkları Anketi</h2>
+                        <p class="text-muted">Oyun sektörünü şekillendirmek için deneyimlerinizi bizimle paylaşın.</p>
+                    </div>
+
+                    <form id="oyunFormu" novalidate>
+                        
+                        <h4 class="section-title">Oyuncu Profili</h4>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="kullanici_adi" class="form-label">Oyuncu Adınız (Nickname)</label>
+                                <input type="text" class="form-control" id="kullanici_adi" placeholder="Örn: ProGamer2025" required>
+                                <div class="invalid-feedback">Bu alan zorunludur.</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="yas" class="form-label">Yaşınız</label>
+                                <input type="number" class="form-control" id="yas" min="7" max="99" required>
+                            </div>
+                        </div>
+
+                        <h4 class="section-title mt-4">Sorular</h4>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">1. Hangi platformlarda oyun oynuyorsunuz?</label>
+                            <div class="mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="pc">
+                                    <label class="form-check-label">PC (Bilgisayar)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="ps">
+                                    <label class="form-check-label">PlayStation</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="xbox">
+                                    <label class="form-check-label">Xbox</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="mobile">
+                                    <label class="form-check-label">Mobil (Telefon/Tablet)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">2. En çok hangi tür oyunları tercih ediyorsunuz?</label>
+                            <select class="form-select mt-2" required>
+                                <option value="" selected disabled>Seçiniz...</option>
+                                <option>FPS (CS2, Valorant, CoD)</option>
+                                <option>MOBA (LoL, Dota 2)</option>
+                                <option>RPG / Açık Dünya (Witcher, Skyrim)</option>
+                                <option>Spor (FC 25, NBA 2K)</option>
+                                <option>Simülasyon / Strateji</option>
+                                <option>Hayatta Kalma (Project Zomboid, Rust)</option>
+                            </select>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">3. Günlük ortalama oyun süreniz nedir?</label>
+                            <select class="form-select mt-2">
+                                <option>1 saatten az</option>
+                                <option>1 - 3 saat arası</option>
+                                <option>3 - 6 saat arası</option>
+                                <option>6 saatten fazla (Hardcore)</option>
+                                <option>Sadece hafta sonları oynuyorum</option>
+                            </select>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">4. Oyun satın alımları için aylık ayırdığınız bütçe?</label>
+                            <div class="input-group mt-2">
+                                <input type="number" class="form-control" placeholder="Örn: 200" min="0" required>
+                                <span class="input-group-text">TL</span>
+                            </div>
+                            <div class="form-text">Steam, Epic Games, VP vb. harcamalar dahil.</div>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">5. Tek oyunculu mu yoksa çok oyunculu mu seversiniz?</label>
+                            <div class="mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="oyun_tipi" id="single">
+                                    <label class="form-check-label" for="single">Hikayeli / Tek Oyunculu</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="oyun_tipi" id="multi">
+                                    <label class="form-check-label" for="multi">Online / Rekabetçi</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="oyun_tipi" id="both">
+                                    <label class="form-check-label" for="both">Her ikisini de severim</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="soru-blogu bg-light border-0">
+                            <label class="form-label text-dark">Ödül Tercihi (Steam Cüzdan Kodu vb.)</label>
+                            <select class="form-select mt-2">
+                                <option>Nakit (IBAN)</option>
+                                <option>Steam Cüzdan Kodu</option>
+                                <option>Google Play / App Store Kodu</option>
+                                <option>VP / RP Olarak Gönder</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn-gonder">
+                                <i class="fas fa-check-circle me-2"></i> Anketi Tamamla
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <h5 class="mb-4">Bizimle İletişime Geçin</h5>
+            <div class="d-flex justify-content-center mb-3">
+                <a href="https://wa.me/905331432066" target="_blank" class="contact-btn" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="mailto:ekin.karabiyik@std.medipol.edu.tr" class="contact-btn" title="E-Posta">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://maps.app.goo.gl/5DGT5wm2AV7tXMtq9" target="_blank" class="contact-btn" title="Konum (Medipol Üniversitesi)">
+                    <i class="fas fa-map-marker-alt"></i>
+                </a>
+            </div>
+            <small class="text-white-50">© 2025 Tüm Hakları Saklıdır.</small>
+        </div>
+    </footer>
+
+    <script>
+       
+        const form = document.getElementById("oyunFormu");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+           
+            if (!form.checkValidity()) {
+                event.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+
+            const nick = document.getElementById("kullanici_adi").value;
+			localStorage.setItem("anket2_tamam", "true");
+            
+            alert("Tebrikler " + nick + "! Oyun anketini başarıyla tamamladın.");
+            
+            form.reset();
+            form.classList.remove('was-validated');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizli Müşteri Raporu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --miku-blue-primary: #39C5BB; 
+            --miku-blue-dark: #0056b3;    
+            --miku-bg-light: #e3f2fd;     
+            --miku-white: #ffffff;
+            --text-color: #455a64;        
+        }
+
+        body {
+            background: linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%); 
+            color: var(--text-color);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+
+        .btn-geri {
+            color: var(--miku-blue-dark);
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 30px;
+            transition: all 0.3s;
+        }
+
+        .anket-karti {
+            background-color: var(--miku-white);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-top: 8px solid #6c757d; 
+            padding: 40px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        h2 { color: #343a40; }
+        .section-title { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; margin-bottom: 25px; color: #495057; font-weight: 700; }
+        
+        .soru-blogu {
+            background-color: #fff;
+            border: 1px solid #e9ecef;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #6c757d;
+        }
+
+        .btn-gonder {
+            background-color: #343a40; 
+            color: white;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 5px;
+            border: none;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn-gonder:hover { background-color: black; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <a href="anasayfa.html" class="btn-geri"><i class="fas fa-arrow-left me-2"></i> Panele Dön</a>
+                
+                <div class="anket-karti">
+                    <div class="text-center mb-5">
+                        <i class="fas fa-user-secret fa-4x mb-3" style="color: #343a40;"></i>
+                        <h2>Gizli Müşteri Denetim Raporu</h2>
+                        <span class="badge bg-danger p-2">GİZLİ BELGE</span>
+                        <p class="mt-3 text-muted">Bu form sadece yetkili denetçiler içindir. Lütfen şubeyi objektif değerlendirin.</p>
+                    </div>
+
+                    <form id="gizliForm" novalidate>
+                        
+                        <h4 class="section-title">1. Denetim Bilgileri</h4>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Denetlenen Şube Kodu</label>
+                                <input type="text" class="form-control" placeholder="Örn: IST-3401" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Ziyaret Tarihi ve Saati</label>
+                                <input type="datetime-local" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <h4 class="section-title mt-4">2. Personel ve Hizmet</h4>
+                        <div class="soru-blogu">
+                            <label class="form-label fw-bold">Personel sizi karşılarken güler yüzlü müydü?</label>
+                            <select class="form-select mt-2">
+                                <option>Evet, gayet ilgiliydi.</option>
+                                <option>Standart bir karşılama oldu.</option>
+                                <option>Hayır, yüzüme bile bakmadı.</option>
+                            </select>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label fw-bold">Mağaza temizliği ve düzeni nasıldı?</label>
+                            <input type="range" class="form-range" min="1" max="10">
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span>Çok Kirli (1)</span>
+                                <span>Mükemmel (10)</span>
+                            </div>
+                        </div>
+
+                        <h4 class="section-title mt-4">3. Detaylı Rapor</h4>
+                        <div class="soru-blogu">
+                            <label class="form-label fw-bold">Gözlemlediğiniz eksiklikleri detaylıca yazınız:</label>
+                            <textarea class="form-control" rows="5" placeholder="Personel kıyafetleri düzgündü ancak yerlerde toz vardı..." required></textarea>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label fw-bold">Kanıt Fotoğrafı Yükle (Varsa)</label>
+                            <input type="file" class="form-control">
+                        </div>
+
+                        <div class="alert alert-warning mt-4">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Uyarı:</strong> Bu formu gönderdiğinizde IP adresiniz güvenlik amacıyla kaydedilecektir.
+                        </div>
+
+                        <button type="submit" class="btn-gonder">RAPORU ONAYLA VE GÖNDER</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('gizliForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            alert('Raporunuz sisteme şifreli olarak iletilmiştir. Ödemeniz 24 saat içinde yansıyacaktır.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

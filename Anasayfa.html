@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anket Seçim Paneli</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --miku-blue-primary: #39C5BB;
+            --miku-blue-dark: #0056b3;
+            --miku-bg-light: #e3f2fd;
+            --miku-white: #ffffff;
+            --text-color: #455a64;
+        }
+
+        body {
+            background-color: var(--miku-bg-light);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-color);
+        }
+
+        .navbar {
+            background-color: var(--miku-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--miku-blue-dark) !important;
+        }
+
+        .user-badge {
+            background-color: var(--miku-bg-light);
+            color: var(--miku-blue-dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .anket-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+        }
+
+        .anket-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(57, 197, 187, 0.2);
+        }
+
+        .card-header-custom {
+            background-color: var(--miku-blue-primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .reward-tag {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .btn-basla {
+            background-color: var(--miku-blue-dark);
+            color: white;
+            width: 100%;
+            border-radius: 50px;
+            padding: 10px;
+            border: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-basla:hover {
+            background-color: var(--miku-blue-primary);
+            color: white;
+        }
+
+        .card-locked {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .card-locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: #333;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-poll-h me-2"></i>AnketPortal
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <div class="user-badge me-3">
+                    <i class="fas fa-wallet me-2"></i>Bakiye: <span id="cuzdan">0</span> TL
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-dark" id="dropdownUser1" data-bs-toggle="dropdown">
+                        <img src="https://via.placeholder.com/40" alt="user" width="40" height="40" class="rounded-circle border">
+                        <span class="d-none d-sm-inline mx-2 fw-bold" id="kullaniciAdSoyad">Yükleniyor...</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end text-small shadow">
+                        <li><a class="dropdown-item" href="#">Profil Ayarları</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="cikisYap()">Çıkış Yap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        
+        <div class="row mb-5 text-center">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-6 fw-bold" style="color: var(--miku-blue-dark);">Aktif Görevler</h2>
+                <p class="text-muted">Aşağıdaki anketlerden dilediğini seçip hemen kazanmaya başlayabilirsin.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            
+            <div class="col-md-4">
+                <div class="anket-card">
+                    <div class="card-header-custom">
+                        <i class="fas fa-concierge-bell fa-2x"></i>
+                        <h5 class="mt-2 mb-0">Hizmet Kalitesi</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="reward-tag">
+                            <i class="fas fa-coins me-1"></i> Kazanç: 100 TL
+                        </div>
+                        <p class="card-text">Müşteri hizmetleri deneyimlerinizi paylaşarak kalite standartlarımıza katkıda bulunun.</p>
+                        
+                        <div class="info-row">
+                            <span><i class="far fa-clock me-1"></i> 5 Dakika</span>
+                            <span><i class="fas fa-signal me-1"></i> Kolay</span>
+                        </div>
+
+                        <a href="rapor2.html" class="btn btn-basla">
+                            Ankete Başla <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="anket-card">
+                    <div class="card-header-custom" style="background-color: #7b1fa2;">
+                        <i class="fas fa-gamepad fa-2x"></i>
+                        <h5 class="mt-2 mb-0">Oyun Alışkanlıkları</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="reward-tag">
+                            <i class="fas fa-coins me-1"></i> Kazanç: 150 TL
+                        </div>
+                        <p class="card-text">Hangi oyun türlerini seviyorsun? Oyun sektörüne yön verecek ankete katıl.</p>
+                        
+                        <div class="info-row">
+                            <span><i class="far fa-clock me-1"></i> 10 Dakika</span>
+                            <span><i class="fas fa-signal me-1"></i> Orta</span>
+                        </div>
+
+                        <a href="anket2.html" class="btn btn-basla">
+                            Ankete Başla <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="anket-card card-locked" id="kilitliKart">
+                    <div class="lock-icon" id="kilitIkonu">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="card-header-custom bg-secondary">
+                        <i class="fas fa-user-secret fa-2x"></i>
+                        <h5 class="mt-2 mb-0">Gizli Müşteri</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="reward-tag bg-secondary text-white">
+                            <i class="fas fa-coins me-1"></i> Kazanç: 500 TL
+                        </div>
+                        <p class="card-text">Bu özel göreve erişebilmek için önce diğer anketleri tamamlaman gerekiyor.</p>
+                        
+                        <div class="info-row">
+                            <span><i class="far fa-clock me-1"></i> 20 Dakika</span>
+                            <span><i class="fas fa-signal me-1"></i> Zor</span>
+                        </div>
+
+                        <button id="gizliButon" class="btn btn-secondary w-100 disabled" onclick="kontrolEt()">
+                            Kilitli <i class="fas fa-lock ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5 mb-5">
+            <hr>
+            <p class="text-muted small">Geliştirici Seçenekleri</p>
+            <button onclick="sistemiSifirla()" class="btn btn-outline-danger btn-sm">
+                <i class="fas fa-user-shield me-2"></i>Admin Paneli (Reset)
+            </button>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+       
+
+   
+        function cikisYap() {
+            if(confirm("Hesaptan çıkış yapmak istiyor musun?")) {
+                
+                sessionStorage.removeItem("oturum_acik");
+                window.location.href = "giris.html";
+            }
+        }
+
+        
+        function kontrolEt() {
+            var anket1Durum = localStorage.getItem("anket1_tamam");
+            var anket2Durum = localStorage.getItem("anket2_tamam");
+
+            if (!anket1Durum || !anket2Durum) {
+                alert("Hacı dur! Önce diğer görevleri tamamlaman lazım.");
+            }
+        }
+
+       
+        function sistemiSifirla() {
+            var kadi = prompt("Geliştirici Kullanıcı Adı:");
+            
+            if (kadi === "ghanyotuu") {
+                var sifre = prompt("Erişim Şifresi:");
+                if (sifre === "2077") {
+                    if (confirm("GİRİŞ BAŞARILI!\n\nUYARI: Tüm ilerleme ve hesap bilgileri silinecek.\nDevam etmek istiyor musun?")) {
+                        localStorage.clear();
+                        sessionStorage.clear();
+                        window.location.href = "kayit.html"; 
+                    }
+                } else {
+                    alert("HATALI ŞİFRE! Erişim reddedildi.");
+                }
+            } else {
+                if(kadi != null) alert("YETKİSİZ KULLANICI!");
+            }
+        }
+
+
+       
+        document.addEventListener("DOMContentLoaded", function() {
+            
+          
+            var oturum = sessionStorage.getItem("oturum_acik");
+            if (oturum !== "true") {
+                
+                window.location.href = "giris.html";
+                return; 
+            }
+
+         
+            var kayitliIsim = localStorage.getItem("kayitli_kullanici");
+            if (kayitliIsim) {
+                document.getElementById("kullaniciAdSoyad").innerText = kayitliIsim;
+            } else {
+                document.getElementById("kullaniciAdSoyad").innerText = "Misafir";
+            }
+
+            var toplamPara = 0;
+            var anket1Durum = localStorage.getItem("anket1_tamam");
+            var anket2Durum = localStorage.getItem("anket2_tamam");
+
+            if (anket1Durum === "true") toplamPara += 100;
+            if (anket2Durum === "true") toplamPara += 150;
+
+            document.getElementById("cuzdan").innerText = toplamPara;
+
+       
+            if (anket1Durum === "true" && anket2Durum === "true") {
+                var kart = document.getElementById("kilitliKart");
+                var ikon = document.getElementById("kilitIkonu");
+                var buton = document.getElementById("gizliButon");
+
+                if(kart) {
+                    kart.classList.remove("card-locked");
+                    ikon.style.display = "none";
+
+                    buton.classList.remove("btn-secondary", "disabled");
+                    buton.classList.add("btn-dark"); 
+                    buton.innerHTML = 'Göreve Başla <i class="fas fa-user-secret ms-2"></i>';
+                    buton.setAttribute("onclick", "location.href='anket3.html'");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

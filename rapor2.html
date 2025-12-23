@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri Memnuniyet Anketi</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        
+        :root {
+            --miku-blue-primary: #39C5BB; 
+            --miku-blue-dark: #0056b3;    
+            --miku-bg-light: #e3f2fd;     
+            --miku-white: #ffffff;
+            --text-color: #455a64;        
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--miku-bg-light) 0%, #ffffff 100%);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1; 
+        }
+
+        
+        .btn-geri {
+            color: var(--miku-blue-dark);
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 30px; 
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-geri:hover {
+            transform: translateX(-5px); 
+            color: var(--miku-blue-primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: var(--miku-bg-light);
+        }
+
+        .anket-karti {
+            background-color: var(--miku-white);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(57, 197, 187, 0.15);
+            border-top: 5px solid var(--miku-blue-primary);
+            padding: 40px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        h2, h4 {
+            color: var(--miku-blue-dark);
+        }
+
+        .section-title {
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--miku-blue-dark);
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 12px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--miku-blue-primary);
+            box-shadow: 0 0 0 0.25rem rgba(57, 197, 187, 0.25);
+        }
+
+        .soru-blogu {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--miku-blue-primary);
+            transition: transform 0.2s;
+        }
+        
+        .soru-blogu:hover {
+            transform: translateY(-2px);
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-gonder {
+            background-color: var(--miku-blue-primary);
+            color: white;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gonder:hover {
+            background-color: var(--miku-blue-dark);
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+        }
+
+        footer {
+            background-color: var(--miku-blue-dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--miku-blue-primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container main-content">
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <a href="anasayfa.html" class="btn-geri">
+                    <i class="fas fa-arrow-left me-2"></i> Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                
+                <div class="anket-karti">
+                    <div class="text-center mb-5">
+                        <i class="fas fa-clipboard-list fa-3x mb-3" style="color: var(--miku-blue-primary);"></i>
+                        <h2>Hizmet Kalitesi Değerlendirme Anketi</h2>
+                        <p class="text-muted">Görüşleriniz, hizmet standartlarımızı yükseltmek adına bizim için değerlidir.</p>
+                    </div>
+
+                    <form id="anketFormu" novalidate>
+                        
+                        <h4 class="section-title">Kişisel Bilgiler</h4>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="ad_soyad" class="form-label">Adınız Soyadınız</label>
+                                <input type="text" class="form-control" id="ad_soyad" placeholder="Örn: Ahmet Yılmaz" required>
+                                <div class="invalid-feedback">Lütfen adınızı giriniz.</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="telefon" class="form-label">İletişim Numarası</label>
+                                <input type="tel" class="form-control" id="telefon" placeholder="05XX XXX XX XX" required>
+                                <div class="invalid-feedback">Geçerli bir numara giriniz.</div>
+                            </div>
+                        </div>
+
+                        <h4 class="section-title mt-4">Anket Soruları</h4>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">1. Cinsiyetiniz</label>
+                            <div class="mt-2">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="cinsiyet" id="erkek" value="erkek">
+                                    <label class="form-check-label" for="erkek">Erkek</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="cinsiyet" id="kadin" value="kadin">
+                                    <label class="form-check-label" for="kadin">Kadın</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">2. İkamet Ettiğiniz Şehir</label>
+                            <select class="form-select mt-2" required>
+                                <option value="" selected disabled>Seçiniz...</option>
+                                <option value="istanbul">İstanbul</option>
+                                <option value="ankara">Ankara</option>
+                                <option value="izmir">İzmir</option>
+                                <option value="diger">Diğer</option>
+                            </select>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">3. Aylık Ortalama İnternet Harcamanız</label>
+                            <div class="input-group mt-2">
+                                <input type="number" class="form-control" placeholder="Örn: 500" min="0" required>
+                                <span class="input-group-text">TL</span>
+                            </div>
+                            <div class="form-text">Lütfen küsuratlı değer girmeyiniz.</div>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">4. Evcil Hayvan Durumu</label>
+                            <div class="mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="kedi" id="checkKedi">
+                                    <label class="form-check-label" for="checkKedi">Kedi</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="kopek" id="checkKopek">
+                                    <label class="form-check-label" for="checkKopek">Köpek</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="yok" id="checkYok">
+                                    <label class="form-check-label" for="checkYok">Beslemiyorum</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">5. Sosyal Medya Kullanım Sıklığınız</label>
+                            <select class="form-select mt-2">
+                                <option>Aktif kullanıyorum</option>
+                                <option>Sadece izleyiciyim</option>
+                                <option>Nadiren kullanıyorum</option>
+                                <option>Kullanmıyorum</option>
+                            </select>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">6. Ödeme Tercihiniz</label>
+                            <div class="mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="odeme" id="nakit" value="nakit">
+                                    <label class="form-check-label" for="nakit">Nakit</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="odeme" id="kredi" value="kredi_karti">
+                                    <label class="form-check-label" for="kredi">Kredi Kartı / Banka Kartı</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">7. Yabancı Dil Seviyeniz (İngilizce)</label>
+                            <select class="form-select mt-2">
+                                <option>Başlangıç</option>
+                                <option>Orta</option>
+                                <option>İleri</option>
+                                <option>Ana Dil Seviyesi</option>
+                            </select>
+                        </div>
+
+                        <div class="soru-blogu">
+                            <label class="form-label">8. Hizmetimizden Memnuniyet Puanınız (1-5)</label>
+                            <select class="form-select mt-2">
+                                <option value="5">⭐⭐⭐⭐⭐ (Çok İyi)</option>
+                                <option value="4">⭐⭐⭐⭐ (İyi)</option>
+                                <option value="3">⭐⭐⭐ (Orta)</option>
+                                <option value="2">⭐⭐ (Geliştirilmeli)</option>
+                                <option value="1">⭐ (Kötü)</option>
+                            </select>
+                        </div>
+
+                        <div class="soru-blogu bg-light border-0">
+                            <label class="form-label text-dark">Ödül / İade İçin Tercih Edilen Hesap Türü</label>
+                            <select class="form-select mt-2">
+                                <option>IBAN Numarası</option>
+                                <option>Papara / Dijital Cüzdan</option>
+                                <option>Hediye Çeki Olarak Tanımla</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn-gonder">
+                                <i class="fas fa-paper-plane me-2"></i> Formu Gönder
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <h5 class="mb-4">Bizimle İletişime Geçin</h5>
+            <div class="d-flex justify-content-center mb-3">
+                <a href="https://wa.me/905331432066" target="_blank" class="contact-btn" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="mailto:ekin.karabiyik@std.medipol.edu.tr" class="contact-btn" title="E-Posta">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://maps.app.goo.gl/5DGT5wm2AV7tXMtq9" target="_blank" class="contact-btn" title="Konum (Medipol Üniversitesi)">
+                    <i class="fas fa-map-marker-alt"></i>
+                </a>
+            </div>
+            <small class="text-white-50">&copy; 2025 Tüm Hakları Saklıdır.</small>
+        </div>
+    </footer>
+
+    <script>
+        
+        const checkKedi = document.getElementById("checkKedi");
+        const checkKopek = document.getElementById("checkKopek");
+        const checkYok = document.getElementById("checkYok");
+
+        function evcilHayvanKontrol(tiklanan) {
+            
+            if (tiklanan === checkYok && checkYok.checked) {
+                checkKedi.checked = false;
+                checkKopek.checked = false;
+            } 
+          
+            else if ((tiklanan === checkKedi || tiklanan === checkKopek) && tiklanan.checked) {
+                checkYok.checked = false;
+            }
+        }
+
+        checkKedi.addEventListener("change", function() { evcilHayvanKontrol(checkKedi); });
+        checkKopek.addEventListener("change", function() { evcilHayvanKontrol(checkKopek); });
+        checkYok.addEventListener("change", function() { evcilHayvanKontrol(checkYok); });
+
+       
+        const form = document.getElementById("anketFormu");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            
+            if (!form.checkValidity()) {
+                event.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+
+            const isim = document.getElementById("ad_soyad").value;
+			localStorage.setItem("anket1_tamam", "true");
+            
+            alert("Sayın " + isim + ", formunuz başarıyla tarafımıza ulaşmıştır. İlginiz için teşekkür ederiz.");
+            
+            form.reset();
+            form.classList.remove('was-validated');
+        });
+    </script>
+
+</body>
+</html>
